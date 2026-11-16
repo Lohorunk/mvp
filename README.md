@@ -53,6 +53,15 @@ podman-compose -p r191audit -f compose.yaml ps
 podman-compose -p r191audit -f compose.yaml down
 ```
 
+## Ошибка manifest unknown при запуске Podman
+
+Если журнал содержит `registry.fedoraproject.org/postgres:17-alpine` и `manifest unknown`, Podman разрешил короткое имя образа через реестр Fedora. В исправленной версии проекта указаны полные адреса Docker Hub:
+
+- В `compose.yaml`: `image: docker.io/library/postgres:17-alpine`.
+- В `Dockerfile`: `FROM docker.io/library/node:22-alpine AS ui` и `FROM docker.io/library/python:3.12-slim`.
+
+Перенесите обновлённые `compose.yaml` и `Dockerfile` на другое устройство, затем выполните `./run-demo.sh --rebuild`. Ошибки отсутствующей зависимости `r191audit_db_1` являются следствием того, что образ базы не загрузился. Удалять том данных или менять системные настройки реестров для этого исправления не нужно.
+
 ## Демонстрационные учётные записи
 
 Только для локального запуска:

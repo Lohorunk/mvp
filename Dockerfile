@@ -1,10 +1,10 @@
-FROM node:22-alpine AS ui
+FROM docker.io/library/node:22-alpine AS ui
 WORKDIR /app/frontend
 COPY frontend/package.json frontend/pnpm-lock.yaml ./
 RUN corepack enable && pnpm install --frozen-lockfile
 COPY frontend/ ./
 RUN pnpm build
-FROM python:3.12-slim
+FROM docker.io/library/python:3.12-slim
 WORKDIR /app
 COPY backend/requirements.txt backend/requirements.txt
 RUN pip install --no-cache-dir -r backend/requirements.txt

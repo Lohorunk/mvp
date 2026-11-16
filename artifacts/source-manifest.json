@@ -1,5 +1,5 @@
 {
-  "Dockerfile": "7cd30d3f45a848e316460a50f2704f2fae8c4042cfa5b74c760ebf6fab566550",
+  "Dockerfile": "bbc0b5514da1f0e5df4aa2ffa90aaa41f9dc1e8937e35942324d89d726839a44",
   "backend/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "backend/alembic.ini": "dbfdf5131c5fb347c26034a2da8ba4d03b89862f5e143991bcaab434525a1f42",
   "backend/db.py": "fdeea51d03c659327bac2c79e15b70d4bf72cce7443ff7a6589278b4d8e5e8ca",
@@ -11,7 +11,7 @@
   "backend/seed.py": "4b649c611a8d89644a447620257daa7270bcb74d445f97f34e28e47ab99e301c",
   "backend/tests/conftest.py": "71f0dc558816b7ede3f1e05ffb55f0ef6c0bee0792da9f1b80071fc91d27bf08",
   "backend/tests/test_acceptance.py": "d1fb710c66a82f1fe01ce6d6550cb11002e470a637243241d9d492775eea7c22",
-  "compose.yaml": "068b886d62a04b4efcd0e711f84a97f33ce40c834e041603125ae175ace1a2f1",
+  "compose.yaml": "fe9e484cf745740fc818cba55feb83fb14cbeb7f014f10c5b220ca47420f986a",
   "docs/architecture.md": "196a82c78e126d0fafd3833f90eddd27ba5a5bf55a48445fc8da0257c7b56f17",
   "docs/customer-example-audit.md": "b64a092938bff3d9fce751dc2affa03dc4a3dcd03f04520b44aeeea889a9b9f9",
   "docs/demo-script.md": "41ab4186cde97644776ba62ddc7636a6d8ef78dca54a3d3b39940a671a691a4f",
@@ -35,6 +35,7 @@
   "frontend/tsconfig.json": "dcb24490f2472b821833a6d5f3c6d39206bac9b1ea77ce7c8dec9eb7cad035e2",
   "scripts/audit_sources.py": "6556e779457b9fc76d09ad43ef9d7f67325f0b89bd9f65779635d7bc8f184fbc",
   "scripts/make_examples.py": "4a7030e778049d9621907d6dc96fe613e72ef3501cc648ba3ce9fa244ca3fd9a",
-  "README.md": "382af8608a2a8c69130449557b6a89e2c4b09b512f8b70028601abb58e4fa314",
-  ".env.example": "bce5976d76e5a2cf2a5d7241582d2fe88627d0e2f39543f44255356da6bd7f59"
+  "README.md": "cc7e84a2163dbe5a8603605059087129ce8ca0687f2af427121767a0f6907cc6",
+  ".env.example": "bce5976d76e5a2cf2a5d7241582d2fe88627d0e2f39543f44255356da6bd7f59",
+  "run-demo.sh": "a53f1e541b32368232ee68238fa699632c6c94541bc6fcbd7d4ca44757570786"
 }

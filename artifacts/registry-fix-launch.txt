@@ -1,0 +1,75 @@
+Запускаем демонстрацию через /home/illi/Documents/ChatGPT/mvp/.venv/bin/podman-compose…
+[1/2] STEP 1/6: FROM docker.io/library/node:22-alpine AS ui
+[1/2] STEP 2/6: WORKDIR /app/frontend
+--> Using cache 7e42ec9c9ef84f5d819520ebb94aa22f3458a90a0efa6c91af400672dfb73071
+--> 7e42ec9c9ef8
+[1/2] STEP 3/6: COPY frontend/package.json frontend/pnpm-lock.yaml ./
+--> Using cache d711c720a1512e60654d0b654df8d853db04cb038b48705e0bd02a310ccd9127
+--> d711c720a151
+[1/2] STEP 4/6: RUN corepack enable && pnpm install --frozen-lockfile
+--> Using cache c262f3f2adb921bf33bec21ed7e2a7ac011164db966df88da7d3542a89930e40
+--> c262f3f2adb9
+[1/2] STEP 5/6: COPY frontend/ ./
+--> Using cache 090a36a944054279dc29f2942abe3d972873a6fdd82b6c5f51e85c65a79075e2
+--> 090a36a94405
+[1/2] STEP 6/6: RUN pnpm build
+--> Using cache eee5a67322182f72718d2c1bdef6031e808c73fed82465fb34512bccc71ff594
+--> eee5a6732218
+[2/2] STEP 1/11: FROM docker.io/library/python:3.12-slim
+[2/2] STEP 2/11: WORKDIR /app
+--> Using cache 278b82a06f289d117ddeab564cd9e7c35be6da88b547a3cadfe371aa1e38fd88
+--> 278b82a06f28
+[2/2] STEP 3/11: COPY backend/requirements.txt backend/requirements.txt
+--> Using cache 6cd76b8bcd44dd70abdd96d878cffad00ab66b32123dbdcd7c63a8d9fa18d7c6
+--> 6cd76b8bcd44
+[2/2] STEP 4/11: RUN pip install --no-cache-dir -r backend/requirements.txt
+--> Using cache b4a9bcaba5344bed59268903b14f5c205c0a0a6eba6b1d2001e4c8650217da73
+--> b4a9bcaba534
+[2/2] STEP 5/11: COPY backend/ backend/
+--> Using cache dce162c0b9b876f1b2934a32022229a454c075a1f5d46d1c258a7a309e80ee32
+--> dce162c0b9b8
+[2/2] STEP 6/11: COPY docs/sources/customer-criteria.json docs/sources/customer-criteria.json
+--> Using cache 9307e14b311125dd2ccdcadab52e6eb0ea23bf7502743e1a71a268948d494378
+--> 9307e14b3111
+[2/2] STEP 7/11: COPY --from=ui /app/frontend/dist frontend/dist
+--> Using cache 17c713c41109e698aa78da65ee95bb7e218c82b6a560b632c5ae835aafb63868
+--> 17c713c41109
+[2/2] STEP 8/11: RUN useradd -m app
+--> Using cache 813c72684cdb5bf3ed334a74fd3f9da8368468a943cbfe7b7d619a337014eb9a
+--> 813c72684cdb
+[2/2] STEP 9/11: USER app
+--> Using cache 3e95360097aa71b63a2095500a5e8681ae0890608141be0729198a11ce9eba5e
+--> 3e95360097aa
+[2/2] STEP 10/11: EXPOSE 8000
+--> Using cache c3d0280fcb4f46299bb847b4b7e988f5dad3da249b449c717cf3eeeb9f010cd4
+--> c3d0280fcb4f
+[2/2] STEP 11/11: CMD ["sh", "-c", "alembic -c backend/alembic.ini upgrade head && uvicorn backend.main:app --host 0.0.0.0 --port 8000"]
+--> Using cache 14a0ac3f27cd1ecfebcb48e1fa2657bc8abac44b498fc1a8a07259dd84ed3d13
+[2/2] COMMIT r191audit_app
+--> 14a0ac3f27cd
+Successfully tagged localhost/r191audit_app:latest
+14a0ac3f27cd1ecfebcb48e1fa2657bc8abac44b498fc1a8a07259dd84ed3d13
+6b75136145ddabf3d9a4b69660402082de7c56b734cfe50555b0674774dd742a
+r191audit_db_1
+time="2026-11-17T00:05:54+03:00" level=warning msg="StopSignal SIGTERM failed to stop container r191audit_app_1 in 10 seconds, resorting to SIGKILL"
+r191audit_app_1
+r191audit_app_1
+r191audit_db_1
+5dffef37d19fa22ec7a8068f6ef454c595ade4dd4eacc4a2cca848e8c5f8fa1a
+r191audit_default
+deecc15401dac2bd46f4c3119de24e6924f83b643ce27a1ccba49b6cd7c31948
+88a0420049aa34985deb91b0ab937183ac0fbf81763b202dea5b7dcef8284340
+4819c75abbc61576ab1109ea73c2222f684fdbb412e6ee407149febf2d52748e
+r191audit_db_1
+r191audit_app_1
+Ожидаем готовности приложения.
+
+Демонстрация готова: http://127.0.0.1:8001
+
+Локальные демонстрационные учётные записи:
+  Начальник станции: chief / chief-demo
+  Администратор:    admin / admin-demo
+
+Для показа: Миасс 1 → III квартал 2026 → показатели → расчёт → рейтинг.
+Остановить: ./run-demo.sh --stop
+После изменения кода: ./run-demo.sh --rebuild
