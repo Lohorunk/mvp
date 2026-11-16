@@ -1,0 +1,4 @@
+station,period,method,criterion,status,value,source
+miass,2026-Q3,demo-3-v1,demo_schedule_on_time,present,1,Согласованный формат · учебные данные
+miass,2026-Q3,demo-3-v1,demo_schedule_completion,present,95,Согласованный формат · учебные данные
+miass,2026-Q3,demo-3-v1,demo_workwear_on_time,present,1,Согласованный формат · учебные данные

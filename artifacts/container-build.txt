@@ -1,0 +1,43 @@
+[1/2] STEP 1/6: FROM node:22-alpine AS ui
+[1/2] STEP 2/6: WORKDIR /app/frontend
+--> Using cache 7e42ec9c9ef84f5d819520ebb94aa22f3458a90a0efa6c91af400672dfb73071
+--> 7e42ec9c9ef8
+[1/2] STEP 3/6: COPY frontend/package.json frontend/pnpm-lock.yaml ./
+--> Using cache d711c720a1512e60654d0b654df8d853db04cb038b48705e0bd02a310ccd9127
+--> d711c720a151
+[1/2] STEP 4/6: RUN corepack enable && pnpm install --frozen-lockfile
+--> Using cache c262f3f2adb921bf33bec21ed7e2a7ac011164db966df88da7d3542a89930e40
+--> c262f3f2adb9
+[1/2] STEP 5/6: COPY frontend/ ./
+--> Using cache 98fc1078e7d07b6c4f4cb7e539fea9c96def5bf0a8d7db7a09f819c8120a9288
+--> 98fc1078e7d0
+[1/2] STEP 6/6: RUN pnpm build
+--> Using cache 1ee0f7ac64221b299073b536c8c19cd4f342a058f83073dfc478ebad41c2ea20
+--> 1ee0f7ac6422
+[2/2] STEP 1/11: FROM python:3.12-slim
+[2/2] STEP 2/11: WORKDIR /app
+--> Using cache 278b82a06f289d117ddeab564cd9e7c35be6da88b547a3cadfe371aa1e38fd88
+--> 278b82a06f28
+[2/2] STEP 3/11: COPY backend/requirements.txt backend/requirements.txt
+--> Using cache 6cd76b8bcd44dd70abdd96d878cffad00ab66b32123dbdcd7c63a8d9fa18d7c6
+--> 6cd76b8bcd44
+[2/2] STEP 4/11: RUN pip install --no-cache-dir -r backend/requirements.txt
+--> Using cache b4a9bcaba5344bed59268903b14f5c205c0a0a6eba6b1d2001e4c8650217da73
+--> b4a9bcaba534
+[2/2] STEP 5/11: COPY backend/ backend/
+--> dce162c0b9b8
+[2/2] STEP 6/11: COPY docs/sources/customer-criteria.json docs/sources/customer-criteria.json
+--> 9307e14b3111
+[2/2] STEP 7/11: COPY --from=ui /app/frontend/dist frontend/dist
+--> 62b9e0f4743e
+[2/2] STEP 8/11: RUN useradd -m app
+--> be764870dd01
+[2/2] STEP 9/11: USER app
+--> 923a8fd27b6c
+[2/2] STEP 10/11: EXPOSE 8000
+--> d27c35b0cb6f
+[2/2] STEP 11/11: CMD ["sh", "-c", "alembic -c backend/alembic.ini upgrade head && uvicorn backend.main:app --host 0.0.0.0 --port 8000"]
+[2/2] COMMIT r191audit_app
+--> 38a1f53f6dbe
+Successfully tagged localhost/r191audit_app:latest
+38a1f53f6dbe72a8a8f5c59e09129e71b1fa39c2b89d981683e30f0a2b058a0c

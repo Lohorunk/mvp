@@ -1,0 +1,2 @@
+r191audit_db_1 Up 59 seconds (healthy) 5432/tcp
+r191audit_app_1 Up 54 seconds 127.0.0.1:8001->8000/tcp

@@ -1,0 +1,56 @@
+[1/2] STEP 1/6: FROM node:22-alpine AS ui
+[1/2] STEP 2/6: WORKDIR /app/frontend
+--> Using cache 7e42ec9c9ef84f5d819520ebb94aa22f3458a90a0efa6c91af400672dfb73071
+--> 7e42ec9c9ef8
+[1/2] STEP 3/6: COPY frontend/package.json frontend/pnpm-lock.yaml ./
+--> Using cache d711c720a1512e60654d0b654df8d853db04cb038b48705e0bd02a310ccd9127
+--> d711c720a151
+[1/2] STEP 4/6: RUN corepack enable && pnpm install --frozen-lockfile
+--> Using cache c262f3f2adb921bf33bec21ed7e2a7ac011164db966df88da7d3542a89930e40
+--> c262f3f2adb9
+[1/2] STEP 5/6: COPY frontend/ ./
+--> 090a36a94405
+[1/2] STEP 6/6: RUN pnpm build
+
+> r191-rating@0.1.0 build /app/frontend
+> tsc --noEmit && vite build
+
+vite v7.2.2 building client environment for production...
+transforming...
+✓ 28 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.42 kB │ gzip:  0.32 kB
+dist/assets/index-D7XpDzfc.css   17.49 kB │ gzip:  4.58 kB
+dist/assets/index-CC37TgmB.js   211.75 kB │ gzip: 66.33 kB
+✓ built in 932ms
+--> eee5a6732218
+[2/2] STEP 1/11: FROM python:3.12-slim
+[2/2] STEP 2/11: WORKDIR /app
+--> Using cache 278b82a06f289d117ddeab564cd9e7c35be6da88b547a3cadfe371aa1e38fd88
+--> 278b82a06f28
+[2/2] STEP 3/11: COPY backend/requirements.txt backend/requirements.txt
+--> Using cache 6cd76b8bcd44dd70abdd96d878cffad00ab66b32123dbdcd7c63a8d9fa18d7c6
+--> 6cd76b8bcd44
+[2/2] STEP 4/11: RUN pip install --no-cache-dir -r backend/requirements.txt
+--> Using cache b4a9bcaba5344bed59268903b14f5c205c0a0a6eba6b1d2001e4c8650217da73
+--> b4a9bcaba534
+[2/2] STEP 5/11: COPY backend/ backend/
+--> Using cache dce162c0b9b876f1b2934a32022229a454c075a1f5d46d1c258a7a309e80ee32
+--> dce162c0b9b8
+[2/2] STEP 6/11: COPY docs/sources/customer-criteria.json docs/sources/customer-criteria.json
+--> Using cache 9307e14b311125dd2ccdcadab52e6eb0ea23bf7502743e1a71a268948d494378
+--> 9307e14b3111
+[2/2] STEP 7/11: COPY --from=ui /app/frontend/dist frontend/dist
+--> 17c713c41109
+[2/2] STEP 8/11: RUN useradd -m app
+--> 813c72684cdb
+[2/2] STEP 9/11: USER app
+--> 3e95360097aa
+[2/2] STEP 10/11: EXPOSE 8000
+--> c3d0280fcb4f
+[2/2] STEP 11/11: CMD ["sh", "-c", "alembic -c backend/alembic.ini upgrade head && uvicorn backend.main:app --host 0.0.0.0 --port 8000"]
+[2/2] COMMIT r191audit_app
+--> 14a0ac3f27cd
+Successfully tagged localhost/r191audit_app:latest
+14a0ac3f27cd1ecfebcb48e1fa2657bc8abac44b498fc1a8a07259dd84ed3d13
