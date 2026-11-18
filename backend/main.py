@@ -90,7 +90,18 @@ def result(station:str,period:str='2026-Q3',method:str=METHOD_ID,user=Depends(cu
 def rating(station:str,period:str='2026-Q3',method:str=METHOD_ID,user=Depends(current),db=Depends(get_db)):
  s=check_station(db,user,station,False)
  rows=ranking(db,s,period,method)
- return [{k:x[k] for k in ['station','station_name','station_class','group_id','period','method','status','reasons','total','rank']} for x in sorted(rows,key=lambda x:(x['rank'] is None,x['rank'] or 999,x['station_name']))]
+ return [{k:x[k] for k in ['station','station_name','station_class','group_id','period','method','status','reasons','total','rank','max_total','achievement','categories']} for x in sorted(rows,key=lambda x:(x['rank'] is None,x['rank'] or 999,x['station_name']))]
+@app.get('/api/stations/{station}/analytics')
+def analytics(station:str,period:str='2026-Q3',method:str=METHOD_ID,user=Depends(current),db=Depends(get_db)):
+ s=check_station(db,user,station)
+ context(db,period,method)
+ trend=[]
+ for p in db.scalars(select(Period.id).where(Period.id<=period).order_by(Period.id)):
+  d=compute(db,s,p,method)
+  trend.append({k:d[k] for k in ['period','total','max_total','achievement','status','categories']})
+ matrix=rating(station,period,method,user,db)
+ return {'trend':trend,'matrix':matrix,'traffic_light':{'green_min':80,'yellow_min':50,'description':'Доля от максимального балла: зелёный ≥80%, жёлтый 50–79,9%, красный <50%; серый — нет полного результата. Цвет — визуальная шкала, не допуск к рейтингу.'}}
+
 class Run(BaseModel):
  station:str
  period:str
@@ -114,9 +125,13 @@ def reproduce(result_id:int,user=Depends(admin),db=Depends(get_db)):
  return {'matches':all(d[k]==r.data[k] for k in ['total','status','rows','reasons']),'total':d['total'],'result_id':r.id}
 FIELDS=['station','period','method','criterion','status','value','source']
 @app.get('/api/import/template')
-def template(user=Depends(admin)):
+def template(method:str=METHOD_ID,user=Depends(admin),db=Depends(get_db)):
  out=io.StringIO();w=csv.writer(out);w.writerow(FIELDS)
- for cid,value in [('demo_schedule_on_time','1'),('demo_schedule_completion','95'),('demo_workwear_on_time','1')]:w.writerow(['miass','2026-Q3',METHOD_ID,cid,'present',value,'Учебный CSV'])
+ m=db.get(Method,method)
+ if not m:raise HTTPException(422,'Неизвестная методика')
+ for c in m.data['criteria']:
+  value='95' if c['kind']=='percent' else c.get('max_points','1')
+  w.writerow(['miass','2026-Q3',method,c['id'],'present',value,'Учебный CSV'])
  return Response(out.getvalue(),media_type='text/csv; charset=utf-8',headers={'Content-Disposition':'attachment; filename="r191-example.csv"'})
 @app.post('/api/import')
 async def import_csv(file:UploadFile=File(...),user=Depends(admin),db=Depends(get_db)):
@@ -138,7 +153,7 @@ async def import_csv(file:UploadFile=File(...),user=Depends(admin),db=Depends(ge
      if not row[field]:error(field,'Обязательное поле')
     if len(row['source'])>500:error('source','Не более 500 символов')
     if not db.get(Station,row['station']):error('station','Неизвестная станция')
-    if not db.get(Period,row['period']):error('period','Неизвестный период; доступны 2026-Q3, 2026-Q4')
+    if not db.get(Period,row['period']):error('period','Неизвестный отчётный период')
     m=db.get(Method,row['method']);c=next((c for c in m.data['criteria'] if c['id']==row['criterion']),None) if m else None
     if not m:error('method','Неизвестная методика')
     if not c:error('criterion','Неизвестный внутренний ID критерия')

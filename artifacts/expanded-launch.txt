@@ -1,0 +1,79 @@
+Запускаем демонстрацию через /home/illi/Documents/ChatGPT/mvp/.venv/bin/podman-compose…
+[1/2] STEP 1/6: FROM docker.io/library/node:22-alpine AS ui
+[1/2] STEP 2/6: WORKDIR /app/frontend
+--> Using cache 7e42ec9c9ef84f5d819520ebb94aa22f3458a90a0efa6c91af400672dfb73071
+--> 7e42ec9c9ef8
+[1/2] STEP 3/6: COPY frontend/package.json frontend/pnpm-lock.yaml ./
+--> Using cache d711c720a1512e60654d0b654df8d853db04cb038b48705e0bd02a310ccd9127
+--> d711c720a151
+[1/2] STEP 4/6: RUN corepack enable && pnpm install --frozen-lockfile
+--> Using cache c262f3f2adb921bf33bec21ed7e2a7ac011164db966df88da7d3542a89930e40
+--> c262f3f2adb9
+[1/2] STEP 5/6: COPY frontend/ ./
+--> 7942ba1bdc75
+[1/2] STEP 6/6: RUN pnpm build
+
+> r191-rating@0.1.0 build /app/frontend
+> tsc --noEmit && vite build
+
+vite v7.2.2 building client environment for production...
+transforming...
+✓ 30 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.42 kB │ gzip:  0.32 kB
+dist/assets/index-CYOSzt-U.css   29.49 kB │ gzip:  7.11 kB
+dist/assets/index-B4hj2zKL.js   229.68 kB │ gzip: 70.92 kB
+✓ built in 885ms
+--> 7971e46904e2
+[2/2] STEP 1/11: FROM docker.io/library/python:3.12-slim
+[2/2] STEP 2/11: WORKDIR /app
+--> Using cache 278b82a06f289d117ddeab564cd9e7c35be6da88b547a3cadfe371aa1e38fd88
+--> 278b82a06f28
+[2/2] STEP 3/11: COPY backend/requirements.txt backend/requirements.txt
+--> Using cache 6cd76b8bcd44dd70abdd96d878cffad00ab66b32123dbdcd7c63a8d9fa18d7c6
+--> 6cd76b8bcd44
+[2/2] STEP 4/11: RUN pip install --no-cache-dir -r backend/requirements.txt
+--> Using cache b4a9bcaba5344bed59268903b14f5c205c0a0a6eba6b1d2001e4c8650217da73
+--> b4a9bcaba534
+[2/2] STEP 5/11: COPY backend/ backend/
+--> d19bd8a78d85
+[2/2] STEP 6/11: COPY docs/sources/customer-criteria.json docs/sources/customer-criteria.json
+--> ed1dc765b5ca
+[2/2] STEP 7/11: COPY --from=ui /app/frontend/dist frontend/dist
+--> 8b166dc852bc
+[2/2] STEP 8/11: RUN useradd -m app
+--> 5b8bed1cedf5
+[2/2] STEP 9/11: USER app
+--> 9f40f968ca45
+[2/2] STEP 10/11: EXPOSE 8000
+--> 624d9d742211
+[2/2] STEP 11/11: CMD ["sh", "-c", "alembic -c backend/alembic.ini upgrade head && uvicorn backend.main:app --host 0.0.0.0 --port 8000"]
+[2/2] COMMIT r191audit_app
+--> 5b53ccd07dc7
+Successfully tagged localhost/r191audit_app:latest
+5b53ccd07dc739078005e66386f459823a34484ef0888991b322ee05f8f864f1
+6b75136145ddabf3d9a4b69660402082de7c56b734cfe50555b0674774dd742a
+time="2026-11-18T11:32:56+03:00" level=warning msg="StopSignal SIGTERM failed to stop container r191audit_app_1 in 10 seconds, resorting to SIGKILL"
+r191audit_app_1
+r191audit_db_1
+r191audit_app_1
+r191audit_db_1
+deecc15401dac2bd46f4c3119de24e6924f83b643ce27a1ccba49b6cd7c31948
+r191audit_default
+60ae321d50d9cd028af69dff38d1829227b2cf76d20047954771a0e35e0ca142
+a1113840b8657937077b68b19bc00d0a08ef7f91d446e4ae5758a970c29a2f42
+48f9668026b19687a975e4724895b0a66e65df7dd81332004cacbe6cd5ebb195
+r191audit_db_1
+r191audit_app_1
+Ожидаем готовности приложения.
+
+Демонстрация готова: http://127.0.0.1:8001
+
+Локальные демонстрационные учётные записи:
+  Начальник станции: chief / chief-demo
+  Администратор:    admin / admin-demo
+
+Для показа: Миасс 1 → III квартал 2026 → показатели → расчёт → рейтинг.
+Остановить: ./run-demo.sh --stop
+После изменения кода: ./run-demo.sh --rebuild

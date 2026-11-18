@@ -1,0 +1,109 @@
+Запускаем демонстрацию через /home/illi/Documents/ChatGPT/mvp/.venv/bin/podman-compose…
+[1/2] STEP 1/6: FROM docker.io/library/node:22-alpine AS ui
+[1/2] STEP 2/6: WORKDIR /app/frontend
+--> Using cache 7e42ec9c9ef84f5d819520ebb94aa22f3458a90a0efa6c91af400672dfb73071
+--> 7e42ec9c9ef8
+[1/2] STEP 3/6: COPY frontend/package.json frontend/pnpm-lock.yaml ./
+--> 82c4d11f6231
+[1/2] STEP 4/6: RUN corepack enable && pnpm install --frozen-lockfile
+! Corepack is about to download https://registry.npmjs.org/pnpm/-/pnpm-10.22.0.tgz
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +20
+++++++++++++++++++++
+
+   ╭───────────────────────────────────────────────╮
+   │                                               │
+   │     Update available! 10.22.0 → 12.21.0.      │
+   │     Changelog: https://pnpm.io/v/12.21.0      │
+   │   To update, run: corepack use pnpm@12.21.0   │
+   │                                               │
+   ╰───────────────────────────────────────────────╯
+
+Progress: resolved 20, reused 0, downloaded 10, added 10
+Progress: resolved 20, reused 0, downloaded 20, added 20, done
+.../esbuild@0.25.12/node_modules/esbuild postinstall$ node install.js
+.../esbuild@0.25.12/node_modules/esbuild postinstall: Done
+
+dependencies:
++ react 19.2.0
++ react-dom 19.2.0
+
+devDependencies:
++ @types/react 19.2.2
++ @types/react-dom 19.2.2
++ typescript 5.9.3
++ vite 7.2.2
+
+Done in 2.5s using pnpm v10.22.0
+--> 90f44e84c61c
+[1/2] STEP 5/6: COPY frontend/ ./
+--> 642655d0332c
+[1/2] STEP 6/6: RUN pnpm build
+
+> r191-rating@0.2.0 build /app/frontend
+> tsc --noEmit && vite build
+
+vite v7.2.2 building client environment for production...
+transforming...
+✓ 30 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.42 kB │ gzip:  0.32 kB
+dist/assets/index-CQ8OA-Yc.css   29.87 kB │ gzip:  7.18 kB
+dist/assets/index-CM3iv9Sk.js   229.86 kB │ gzip: 71.00 kB
+✓ built in 988ms
+--> 34869c2116c5
+[2/2] STEP 1/11: FROM docker.io/library/python:3.12-slim
+[2/2] STEP 2/11: WORKDIR /app
+--> Using cache 278b82a06f289d117ddeab564cd9e7c35be6da88b547a3cadfe371aa1e38fd88
+--> 278b82a06f28
+[2/2] STEP 3/11: COPY backend/requirements.txt backend/requirements.txt
+--> Using cache 6cd76b8bcd44dd70abdd96d878cffad00ab66b32123dbdcd7c63a8d9fa18d7c6
+--> 6cd76b8bcd44
+[2/2] STEP 4/11: RUN pip install --no-cache-dir -r backend/requirements.txt
+--> Using cache b4a9bcaba5344bed59268903b14f5c205c0a0a6eba6b1d2001e4c8650217da73
+--> b4a9bcaba534
+[2/2] STEP 5/11: COPY backend/ backend/
+--> Using cache d19bd8a78d85bee0c64afd57aef006613cb6552619a2d11b063499209c96017d
+--> d19bd8a78d85
+[2/2] STEP 6/11: COPY docs/sources/customer-criteria.json docs/sources/customer-criteria.json
+--> Using cache ed1dc765b5ca4d4d74a806375a89f6b7e759c35147ad8094db5edb60cc378458
+--> ed1dc765b5ca
+[2/2] STEP 7/11: COPY --from=ui /app/frontend/dist frontend/dist
+--> 9653a4759896
+[2/2] STEP 8/11: RUN useradd -m app
+--> 799c23a59a0c
+[2/2] STEP 9/11: USER app
+--> 902e4bebcdfc
+[2/2] STEP 10/11: EXPOSE 8000
+--> 7c6dbd48fddf
+[2/2] STEP 11/11: CMD ["sh", "-c", "alembic -c backend/alembic.ini upgrade head && uvicorn backend.main:app --host 0.0.0.0 --port 8000"]
+[2/2] COMMIT r191audit_app
+--> 3d1720c6636b
+Successfully tagged localhost/r191audit_app:latest
+3d1720c6636bc8dfa31af9791476d4e98492580c4c704e6794b54fa268d7dfff
+6b75136145ddabf3d9a4b69660402082de7c56b734cfe50555b0674774dd742a
+r191audit_db_1
+time="2026-11-18T11:40:22+03:00" level=warning msg="StopSignal SIGTERM failed to stop container r191audit_app_1 in 10 seconds, resorting to SIGKILL"
+r191audit_app_1
+r191audit_app_1
+r191audit_db_1
+e7b072c0e734b5fd1be4772dd5b95525e646fe506b73d0d0cb600ba4dd1a788f
+r191audit_default
+018b30a1e86536aa2fde7aece3779b5944074c975cce94efb2283e58a40a0ea1
+e82563fcd2ca363bc70fcd33e4adf3408c7cc03c565bdc85aa4eb10ef371604f
+4f3b2d0dec7e1b09c4ae9ba43ce69cc7272e6f0c492fec166b8d5d31365947eb
+r191audit_db_1
+r191audit_app_1
+Ожидаем готовности приложения.
+
+Демонстрация готова: http://127.0.0.1:8001
+
+Локальные демонстрационные учётные записи:
+  Начальник станции: chief / chief-demo
+  Администратор:    admin / admin-demo
+
+Для показа: Миасс 1 → III квартал 2026 → показатели → расчёт → рейтинг.
+Остановить: ./run-demo.sh --stop
+После изменения кода: ./run-demo.sh --rebuild
