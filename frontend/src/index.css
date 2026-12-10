@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { font-family: Inter, system-ui, sans-serif; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-canvas text-ink antialiased; font-feature-settings: "cv11", "ss01"; }
+  .num { font-variant-numeric: tabular-nums; }
+}
+
+@layer components {
+  .card { @apply min-w-0 rounded-xl border border-line bg-white shadow-card; }
+  .card-title { @apply text-[15px] font-semibold text-ink; }
+  .card-sub { @apply text-[13px] text-ink-mute; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40; }
+  .btn-ghost { @apply btn border border-line bg-white text-ink hover:bg-slate-50; }
+  .btn-primary { @apply btn bg-primary text-white hover:bg-primary-dark; }
+  .input { @apply h-9 rounded-lg border border-line bg-white px-3 text-sm text-ink outline-none focus:border-primary focus:ring-2 focus:ring-primary/15; }
+}
+
+/* телефон: место под нижнюю панель навигации с учётом «чёлки» и полосы жестов */
+.pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+
+@media print {
+  @page { size: A4 landscape; margin: 10mm; }
+  body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .card { box-shadow: none; break-inside: avoid; }
+  .overflow-auto, .overflow-x-auto { overflow: visible !important; max-height: none !important; }
+}
